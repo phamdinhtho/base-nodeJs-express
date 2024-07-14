@@ -1,0 +1,6 @@
+{
+    "BAD_REQUEST": "Bad request!",
+    "USER_NOT_FOUND": "Người dùng không tồn tại!",
+    "NOT_HAVE_PERMISSION": "Bạn không có quyền!",
+    "WRONG_CREDENTIAL": "Thông tin không hợp lệ. Vui lòng thử lại."
+}

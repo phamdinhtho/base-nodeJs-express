@@ -1,0 +1,6 @@
+{
+    "BAD_REQUEST": "Bad request!",
+    "USER_NOT_FOUND": "User not found!",
+    "NOT_HAVE_PERMISSION": "Don't have permission!",
+    "WRONG_CREDENTIAL": "Invalid credentials. Please try again."
+}

@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "strict": false,
+        "target": "es6",
+        "module": "commonjs",
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "baseUrl": "./src",
+        "outDir": "./dist",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "types": ["node", "pino", "@decorators/express"]
+    },
+    "include": ["src/**/*.ts"],
+    "exclude": ["node_modules"]
+}

@@ -1,0 +1,7 @@
+node_modules
+package-lock.json
+api flow
+yarn.lock
+# .env
+dist/
+logs/*.log
