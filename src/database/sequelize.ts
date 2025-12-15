@@ -11,7 +11,7 @@ const sequelize = new Sequelize({
     password: config.password,
     host: config.host,
     port: config.port,
-    dialect: config.dialect as 'postgres' | 'mysql',
+    dialect: config.dialect as "postgres" | "mysql",
     logging: config.logging,
     models: [User],
 });
@@ -21,5 +21,6 @@ sequelize
     .then(() => console.log(`Connected to Database, port: ${config.port}`))
     .catch((err) => console.log(err));
 
-export { sequelize };
-export default sequelize.models;
+const models: any = sequelize.models;
+
+export { sequelize, models };

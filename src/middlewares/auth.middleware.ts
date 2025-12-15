@@ -5,7 +5,7 @@ import AuthenticationTokenMissingException from "../exceptions/AuthenticationTok
 import WrongAuthenticationTokenException from "../exceptions/WrongAuthenticationTokenException";
 import DataStoredInToken from "../interfaces/dataStoredInToken";
 import RequestWithUser from "../interfaces/requestWithUser.interface";
-import UserRepository from "../modules/user/user.repository";
+import UserService from "../modules/user/user.service";
 
 async function authMiddleware(request: RequestWithUser, response: Response, next: NextFunction) {
     if (request.headers.authorization) {
@@ -13,9 +13,9 @@ async function authMiddleware(request: RequestWithUser, response: Response, next
         try {
             const verificationResponse = jwt.verify(token, constants.JWT_SECRET) as DataStoredInToken;
             const id = verificationResponse.userId;
-            const user = await new UserRepository().findById(id);
+            const user = await new UserService().repository.findByPk(id);
             if (user) {
-                request.user = user;
+                request.user = user?.toJSON() as any;
                 next();
             } else {
                 next(new WrongAuthenticationTokenException());

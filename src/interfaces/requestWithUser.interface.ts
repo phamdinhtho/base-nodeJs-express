@@ -1,8 +1,8 @@
 import { Request } from "express";
-import IUser from "../modules/user/user.interface";
+import User from "../modules/user/user.model";
 
 interface RequestWithUser extends Request {
-    user: IUser;
+    user: User;
 }
 
 export default RequestWithUser;

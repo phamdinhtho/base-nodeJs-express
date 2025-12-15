@@ -1,32 +1,35 @@
 "use strict";
+const { v4: uuidv4 } = require("uuid");
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
     up: async (queryInterface, Sequelize) => {
+        const id1 = uuidv4();
+        const id2 = uuidv4();
         await queryInterface.bulkInsert(
             "users",
             [
                 {
-                    userName: "john_doe",
-                    fullName: "John Doe",
-                    email: "john.doe@example.com",
+                    id: id1,
+                    userName: "nguyen_van_a",
+                    fullName: "Nguyen Van A",
+                    email: "nguyen.van.a@example.com",
                     password: "hashed_password",
                     isActive: true,
                     createdAt: new Date(),
                     updatedAt: new Date(),
-                    createdBy: 1,
-                    updatedBy: 1,
+                    createdBy: id1,
                 },
                 {
-                    userName: "jane_smith",
-                    fullName: "Jane Smith",
-                    email: "jane.smith@example.com",
+                    id: id2,
+                    userName: "nguyen_van_b",
+                    fullName: "Nguyen Van B",
+                    email: "nguyen.van.b@example.com",
                     password: "hashed_password",
                     isActive: true,
                     createdAt: new Date(),
                     updatedAt: new Date(),
-                    createdBy: 1,
-                    updatedBy: 1,
+                    createdBy: id2,
                 },
             ],
             {},

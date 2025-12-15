@@ -1,56 +1,48 @@
-import { Request, Response, NextFunction } from "express";
-import {
-    Request as RequestDecorator,
-    Response as ResponseDecorator,
-    Next,
-    Controller,
-    Get,
-    Post,
-    Params,
-} from "@decorators/express";
+import { Request, Response } from "express";
+import { Controller, Get, Post, Put, Delete, Params, Body, Req, Res } from "@decorators/express";
+
 import UserService from "./user.service";
 import HttpResponseMiddleware from "../../middlewares/response.middleware";
+import { IBaseListQuery } from "../../shared/interfaces/crud.interface";
 
 @Controller("/user")
 export default class UserController {
-    private userService = new UserService();
+    private service = new UserService();
 
+    /** ===================== LIST ===================== */
     @Get("/")
-    public async getUsers(
-        @RequestDecorator() request: Request,
-        @ResponseDecorator() response: Response,
-        next: NextFunction,
-    ) {
-        const users = await this.userService.getUsers({});
-        return HttpResponseMiddleware.success(response, users);
+    public async list(@Req() req: Request, @Res() response: Response) {
+        const query = req.query as unknown as IBaseListQuery;
+        const result = await this.service.list(query);
+
+        return HttpResponseMiddleware.success(response, result);
     }
 
+    /** ===================== GET ONE ===================== */
     @Get("/:id")
-    public async getUser(
-        @RequestDecorator() request: Request,
-        @ResponseDecorator() response: Response,
-        @Next() next: NextFunction,
-        @Params("id") id: string,
-    ) {
-        try {
-            const user = await this.userService.getUserById(+id);
-            return HttpResponseMiddleware.success(response, user);
-        } catch (err) {
-            next(err);
-        }
+    public async getOne(@Params("id") id: string, @Res() response: Response) {
+        const user = await this.service.getById(id);
+        return HttpResponseMiddleware.success(response, user);
     }
 
+    /** ===================== CREATE ===================== */
     @Post("/")
-    public async create(
-        @RequestDecorator() request: Request,
-        @ResponseDecorator() response: Response,
-        next: NextFunction,
-    ) {
-        try {
-            // const newUser = await this.userService.create(req.body, "");
-            // return HttpResponseMiddleware.success(response, newUser);
-        } catch (err) {
-            next(err);
-        }
+    public async createOne(@Body() body: any, @Res() response: Response) {
+        const user = await this.service.createOne(body);
+        return HttpResponseMiddleware.success(response, user, 201);
+    }
+
+    /** ===================== UPDATE ===================== */
+    @Put("/:id")
+    public async updateOne(@Params("id") id: string, @Body() body: any, @Res() response: Response) {
+        const user = await this.service.updateOne(id, body);
+        return HttpResponseMiddleware.success(response, user);
+    }
+
+    /** ===================== DELETE ===================== */
+    @Delete("/:id")
+    public async deleteOne(@Params("id") id: string, @Res() response: Response) {
+        const success = await this.service.deleteOne(id);
+        return HttpResponseMiddleware.success(response, { success });
     }
 }

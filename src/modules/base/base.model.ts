@@ -1,18 +1,18 @@
-import { Model, Column, DataType } from 'sequelize-typescript';
-import { Sequelize } from 'sequelize';
+import { Model, Column, DataType } from "sequelize-typescript";
+import { Sequelize } from "sequelize";
 
 export class BaseModel<T> extends Model<T> {
     @Column({
-        type: DataType.INTEGER,
+        type: DataType.UUID,
         autoIncrement: true,
         primaryKey: true,
     })
-    id!: number;
-    
+    id!: string;
+
     @Column({
         type: DataType.DATE,
         allowNull: false,
-        defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'),
+        defaultValue: DataType.NOW,
     })
     createdAt!: Date;
 
@@ -23,14 +23,14 @@ export class BaseModel<T> extends Model<T> {
     updatedAt!: Date | null;
 
     @Column({
-        type: DataType.INTEGER,
+        type: DataType.UUID,
         allowNull: false,
     })
-    createdBy!: number;
+    createdBy!: string;
 
     @Column({
-        type: DataType.INTEGER,
+        type: DataType.UUID,
         allowNull: true,
     })
-    updatedBy!: number | null;
+    updatedBy!: string | null;
 }

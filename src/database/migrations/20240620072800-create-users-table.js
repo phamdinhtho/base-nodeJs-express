@@ -5,9 +5,9 @@ module.exports = {
     up: async (queryInterface, Sequelize) => {
         await queryInterface.createTable("users", {
             id: {
-                type: Sequelize.INTEGER,
-                autoIncrement: true,
+                type: Sequelize.UUID,
                 primaryKey: true,
+                defaultValue: Sequelize.UUIDV4,
             },
             userName: {
                 type: Sequelize.STRING,
@@ -49,28 +49,28 @@ module.exports = {
             createdAt: {
                 type: Sequelize.DATE,
                 allowNull: false,
-                defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+                defaultValue: Sequelize.NOW,
             },
             updatedAt: {
                 type: Sequelize.DATE,
                 allowNull: true,
             },
             createdBy: {
-                type: Sequelize.INTEGER,
+                type: Sequelize.UUID,
                 allowNull: false,
                 references: {
-                    model: "users", // Tên bảng tham chiếu
-                    key: "id", // Tên cột tham chiếu
+                    model: "users",
+                    key: "id",
                 },
                 onUpdate: "CASCADE",
                 onDelete: "CASCADE",
             },
             updatedBy: {
-                type: Sequelize.INTEGER,
+                type: Sequelize.UUID,
                 allowNull: true,
                 references: {
-                    model: "users", // Tên bảng tham chiếu
-                    key: "id", // Tên cột tham chiếu
+                    model: "users",
+                    key: "id",
                 },
                 onUpdate: "CASCADE",
                 onDelete: "SET NULL",
